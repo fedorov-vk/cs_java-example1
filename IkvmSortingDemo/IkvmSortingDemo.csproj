@@ -1,0 +1,36 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <Platforms>AnyCPU;x64</Platforms>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="IKVM" Version="8.15.0" />
+  </ItemGroup>
+<!--
+<ItemGroup>
+  <IkvmReference Include="..\..\libs\sorter.jar" />
+</ItemGroup>
+-->
+  <ItemGroup>
+    <!-- Ссылки на все необходимые IKVM и нашу сконвертированную библиотеку -->
+    <Reference Include="IKVM.Runtime">
+      <HintPath>bin\x64\IKVM.Runtime.dll</HintPath>
+    </Reference>
+    <Reference Include="IKVM.CoreLib">
+      <HintPath>bin\x64\IKVM.CoreLib.dll</HintPath>
+    </Reference>
+    <Reference Include="IKVM.Java.dll">
+      <HintPath>bin\x64\IKVM.Java.dll</HintPath>
+    </Reference>
+    <Reference Include="sorter">
+      <HintPath>bin\x64\sorter.dll</HintPath>
+    </Reference>
+    <!-- Добавьте сюда остальные IKVM.*.dll, если они понадобятся -->
+  </ItemGroup>
+
+</Project>
